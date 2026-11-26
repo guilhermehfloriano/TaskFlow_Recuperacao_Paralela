@@ -55,7 +55,7 @@ require '../includes/header.php';
             <div class="field full">
                 <label>Causa identificada *</label>
                 <textarea name="causa" required>
-                                </textarea>
+                                    </textarea>
             </div>
 
             <div class="field full">
