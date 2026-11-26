@@ -3,7 +3,7 @@ $pageTitle = 'Tarefas';
 $status = $_GET['status'] ?? '';
 $sql = 'SELECT * FROM tarefas';
 if ($status !== '') {
-    $sql .= " WHERE status='Pendente'";
+    $sql .= " WHERE status=" . $pdo->quote($status);
 }
 $sql .= ' ORDER BY prazo';
 $tarefas = $pdo->query($sql)->fetchAll();
@@ -37,8 +37,11 @@ require '../includes/header.php'; ?>
                     <td><?= date('d/m/Y', strtotime($t['prazo'])) ?></td>
                     <td><?= $t['prioridade'] ?></td>
                     <td><?= $t['status'] ?></td>
-                    <td><a class="btn gray" href="form.php?id=<?= $t['id'] ?>">Editar</a> <a class="btn red"
-                            href="excluir.php?id=<?= $t['id'] ?>">Excluir</a></td>
+                    <a class="btn red"
+   href="excluir.php?id=<?= $t['id'] ?>"
+   onclick="return confirmarExclusao('<?= htmlspecialchars($t['titulo'], ENT_QUOTES) ?>')">
+   Excluir
+</a>
                 </tr><?php endforeach; ?>
         </table>
     </div>
